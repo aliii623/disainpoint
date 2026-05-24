@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disainpoint - Premium Design Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #faf8f3;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f1e8 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8b7355;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #c9a878;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #faf8f3 0%, #f0ebe0 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #2c2c2c;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: #8b7355;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: #6d5845;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 115, 85, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin: 4rem 0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: #2c2c2c;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .portfolio-item-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d4c5b9 0%, #c9a878 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .portfolio-item-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-item h3 {
+            color: #8b7355;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text h3 {
+            color: #8b7355;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .team-member-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #d4c5b9 0%, #c9a878 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .team-member h3 {
+            color: #8b7355;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid #c9a878;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateX(8px);
+        }
+
+        .service-card h3 {
+            color: #8b7355;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Process Section */
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .process-step-number {
+            width: 50px;
+            height: 50px;
+            background-color: #8b7355;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .process-step h3 {
+            color: #2c2c2c;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contacts Section */
+        .contacts-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item label {
+            color: #8b7355;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #8b7355;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 8px rgba(139, 115, 85, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .about-content,
+            .contacts-content {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .portfolio-grid,
+            .services-grid,
+            .process-timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">DISAINPOINT</div>
+            <ul>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#process">Процесс</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Создаём дизайн, который вдохновляет</h1>
+        <p>Premium минималистичные решения для вашего бренда с тёплыми мраморными оттенками</p>
+        <button class="cta-button" onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'})">Связаться с нами</button>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="container">
+        <h2>Мои работы</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-item-img">🎨</div>
+                <div class="portfolio-item-content">
+                    <h3>Брендинг компании</h3>
+                    <p>Разработка полного бренд-гайда с логотипом, палитрой и шрифтами</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-item-img">🌐</div>
+                <div class="portfolio-item-content">
+                    <h3>Веб-дизайн</h3>
+                    <p>Создание современных, адаптивных веб-сайтов с отличным UX</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-item-img">📱</div>
+                <div class="portfolio-item-content">
+                    <h3>Мобильное приложение</h3>
+                    <p>UI/UX дизайн для iOS и Android приложений</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-item-img">📸</div>
+                <div class="portfolio-item-content">
+                    <h3>Визуальный контент</h3>
+                    <p>Создание красивой графики для социальных сетей и маркетинга</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>О нас</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Студия Disainpoint</h3>
+                <p>Мы специализируемся на создании элегантного, минималистичного дизайна, который отражает суть вашего бренда.</p>
+                <p>Наша команда состоит из опытных дизайнеров, которые понимают, как создать визуальный образ, привлекающий вашу целевую аудиторию.</p>
+                <p>Каждый проект получает индивидуальный подход и максимальное внимание к деталям.</p>
+            </div>
+            <div>
+                <p><strong>Значительные цифры:</strong></p>
+                <p>✓ Более 50+ завершённых проектов</p>
+                <p>✓ 40+ довольных клиентов</p>
+                <p>✓ 5+ лет опыта в дизайне</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; color: #8b7355; margin: 3rem 0 2rem;">Наша команда</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-member-avatar">👩‍💼</div>
+                <h3>Алина Иванова</h3>
+                <p>Арт-директор, основатель студии</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Специалист в брендинге и стратегии</p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">👨‍💻</div>
+                <h3>Максим Петров</h3>
+                <p>UI/UX Дизайнер</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Эксперт в веб и мобильном дизайне</p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">🎨</div>
+                <h3>Виктория Сидорова</h3>
+                <p>Графический дизайнер</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Мастер визуального контента</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container">
+        <h2>Наши услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🎨 Брендинг</h3>
+                <p>Полная разработка бренд-идентичности: логотип, палитра цветов, типография, бренд-гайд</p>
+            </div>
+            <div class="service-card">
+                <h3>🌐 Веб-дизайн</h3>
+                <p>Дизайн веб-сайтов от концепции до готовой версии с фокусом на UX и производительность</p>
+            </div>
+            <div class="service-card">
+                <h3>📱 Мобильный дизайн</h3>
+                <p>Создание интуитивного интерфейса для iOS и Android приложений</p>
+            </div>
+            <div class="service-card">
+                <h3>📸 Графика и иллюстрации</h3>
+                <p>Создание оригинальных графических элементов и иллюстраций для вашего проекта</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="container">
+        <h2>Этапы нашей работы</h2>
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="process-step-number">1</div>
+                <h3>Консультация</h3>
+                <p>Проводим подробное обсуждение ваших идей, целей и требований</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step-number">2</div>
+                <h3>Исследование</h3>
+                <p>Анализируем конкурентов и рынок, разрабатываем стратегию</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step-number">3</div>
+                <h3>Концепция</h3>
+                <p>Создаём концептуальные эскизы и представляем вариант</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step-number">4</div>
+                <h3>Доработка</h3>
+                <p>Вносим ваши правки и совершенствуем дизайн до идеала</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step-number">5</div>
+                <h3>Финализация</h3>
+                <p>Подготавливаем файлы и передаём готовый результат</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="container">
+        <h2>Свяжитесь с нами</h2>
+        <div class="contacts-content">
+            <div class="contact-info">
+                <h3>Информация для связи</h3>
+                <div class="contact-item">
+                    <label>📧 Email</label>
+                    <p>hello@disainpoint.com</p>
+                </div>
+                <div class="contact-item">
+                    <label>📱 Телефон</label>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <label>📍 Адрес</label>
+                    <p>Москва, Россия</p>
+                </div>
+                <div class="contact-item">
+                    <label>🌐 Социальные сети</label>
+                    <p>
+                        <a href="#" style="color: #8b7355; text-decoration: none;">Instagram</a> • 
+                        <a href="#" style="color: #8b7355; text-decoration: none;">Behance</a> • 
+                        <a href="#" style="color: #8b7355; text-decoration: none;">LinkedIn</a>
+                    </p>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="message">Ваше сообщение</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%;">Отправить сообщение</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Disainpoint. Все права защищены.</p>
+        <p>Создано с ❤️ для вашего бренда</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Спасибо, ${name}! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.`);
+            event.target.reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
